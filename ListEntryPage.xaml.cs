@@ -2,12 +2,12 @@ using BirsanPaulLab7.Models;
 
 namespace BirsanPaulLab7;
 
-public partial class NewPage1 : ContentPage
+public partial class ListEntryPage : ContentPage
 {
-	public NewPage1()
-	{
-		InitializeComponent();
-	}
+    public ListEntryPage()
+    {
+        InitializeComponent();
+    }
     protected override async void OnAppearing()
     {
         base.OnAppearing();
@@ -30,5 +30,21 @@ public partial class NewPage1 : ContentPage
             });
         }
     }
+    async void OnAddButtonClicked(object sender, EventArgs e)
+    {
+        Product p;
+        if (listView.SelectedItem != null)
+        {
+            p = listView.SelectedItem as Product;
+            var lp = new ListProduct()
+            {
+                ShopListID = sl.ID,
+                ProductID = p.ID
+            };
+            await App.Database.SaveListProductAsync(lp);
+            p.ListProducts = new List<ListProduct> { lp };
+            await Navigation.PopAsync();
+        }
 
+    }
 }

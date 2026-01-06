@@ -5,8 +5,29 @@
              Title="ListPage">
     <StackLayout Margin="20">
         <Editor Placeholder="Enter the description of the shopping list"
- Text="{Binding Description}"
- HeightRequest="100" />
+            Text="{Binding Description}"
+            HeightRequest="100" />
+        <Editor.Behaviors>
+            <local:ValidationBehaviour />
+        </Editor.Behaviors>
+        </Editor>
+        <ListView x:Name="listView"
+          Margin="20">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Description}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Button Text="Delete Item" 
+        Clicked="OnDeleteItemButtonClicked"
+        MaximumWidthRequest="300"
+        Margin="0,0,0,10"/>
+
+        <Button Text="Add/Choose Item to buy" 
+        MaximumWidthRequest="300"
+        Clicked="OnChooseButtonClicked"/>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -17,6 +38,35 @@
             <Button Grid.Column="1"
  Text="Delete"
  Clicked="OnDeleteButtonClicked"/>
+            
+            <ListView x:Name="listView"
+ Margin="20">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Detail="{Binding Description}" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <ListView x:Name="listView"
+          Margin="20">
+    <ListView.ItemTemplate>
+        <DataTemplate>
+            <TextCell Text="{Binding Description}" />
+        </DataTemplate>
+    </ListView.ItemTemplate>
+</ListView>
+
+<Button Text="Delete Item" 
+        Clicked="OnDeleteItemButtonClicked"
+        MaximumWidthRequest="300"
+        Margin="0,0,0,10"/> 
+
+<Button Text="Add/Choose Item to buy" 
+        MaximumWidthRequest="300"
+        Clicked="OnChooseButtonClicked"/>
+            
+            <Button Text="Add/Choose Item to buy" MaximumWidthRequest="300"
+Clicked="OnChooseButtonClicked"/>
         </Grid>
     </StackLayout>
 </ContentPage>
