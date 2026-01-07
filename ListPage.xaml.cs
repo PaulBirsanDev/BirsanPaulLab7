@@ -6,6 +6,8 @@ public partial class ListPage : ContentPage
 	public ListPage()
 	{
 		InitializeComponent();
+      
+
 	}
     async void OnSaveButtonClicked(object sender, EventArgs e)
     {
@@ -22,20 +24,18 @@ public partial class ListPage : ContentPage
     }
     async void OnDeleteItemButtonClicked(object sender, EventArgs e)
     {
-        // 1. Verificam daca este selectat un produs in lista
         if (listView.SelectedItem != null)
         {
-            // 2. Obtinem produsul selectat si lista curenta
             var selectedProduct = listView.SelectedItem as Product;
             var shopList = (ShopList)BindingContext;
 
-            // 3. Apelam metoda din baza de date pentru a sterge legatura
+     
             await App.Database.DeleteListProductAsync(shopList.ID, selectedProduct.ID);
 
-            // 4. Actualizam lista din interfata pentru a vedea modificarea
+      
             listView.ItemsSource = await App.Database.GetListProductsAsync(shopList.ID);
 
-            // Optional: Deselectam item-ul
+       
             listView.SelectedItem = null;
         }
         else
